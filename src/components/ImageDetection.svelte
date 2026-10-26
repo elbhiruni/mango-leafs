@@ -10,14 +10,27 @@
 	let canvasEl = $state<HTMLCanvasElement>();
 	let files = $state<FileList>();
 	let file = $derived(files?.item(0));
-	let imgSrc = $state('');
+	let disease = $state('');
+	let categories = $derived([
+		{ name: 'Anthracnose', color: 'badge-primary' },
+		{ name: 'Bacterial Canker', color: 'badge-warning' },
+		{ name: 'Cutting Weevil', color: 'badge-accent' },
+		{ name: 'Die Back', color: 'badge-neutral' },
+		{ name: 'Gall Midge', color: 'badge-secondary' },
+		{ name: 'Healthy', color: 'badge-success' },
+		{ name: 'Powdery Mildew', color: 'badge-error' },
+		{ name: 'Sooty Mould', color: 'badge-info' }
+	]);
 
 	async function predict() {
 		if (canvasEl && model && file) {
 			const results = await model.predict(file);
 
 			if (results) {
+				disease = results.boxes[0].name;
 				await annotate(canvasEl, file, results);
+			} else {
+				disease = '';
 			}
 		}
 	}
@@ -26,15 +39,6 @@
 		files = f;
 
 		if (file) {
-			const reader = new FileReader();
-
-			reader.onload = function (e) {
-				if (typeof e.target?.result === 'string') {
-					imgSrc = e.target.result;
-				}
-			};
-
-			reader.readAsDataURL(file);
 			await predict();
 		}
 	}
@@ -50,11 +54,24 @@
 		/>
 	</div>
 
-	<div class={['relative h-auto max-w-160', { hidden: !file }]}>
-		<img src={imgSrc} alt={imgSrc} class="absolute inset-0" />
-		<canvas
-			bind:this={canvasEl}
-			class="pointer-events-none absolute inset-0 max-w-160"
-		></canvas>
+	<canvas
+		bind:this={canvasEl}
+		class={['pointer-events-none w-full max-w-160', { hidden: !file }]}
+	></canvas>
+
+	<div class="flex flex-wrap gap-2">
+		{#each categories as c (c.name)}
+			<div
+				class={[
+					'badge',
+					c.color,
+					{
+						'badge-outline': disease !== c.name
+					}
+				]}
+			>
+				{c.name}
+			</div>
+		{/each}
 	</div>
 </div>
