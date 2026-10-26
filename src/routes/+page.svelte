@@ -25,7 +25,7 @@
 </script>
 
 <div class="flex flex-col items-center">
-	<div class="h-auto min-h-screen w-full max-w-160 bg-white">
+	<div class="h-auto min-h-screen w-full max-w-160">
 		<div class="prose p-2">
 			<h1>Mango Leaf Disease</h1>
 		</div>
