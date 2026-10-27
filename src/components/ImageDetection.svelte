@@ -2,10 +2,11 @@
 	import { annotate, type YOLO } from '@ultralytics/yolo';
 
 	interface Props {
-		model: YOLO | undefined | null;
+		model?: YOLO | null;
+		loading?: boolean;
 	}
 
-	let { model }: Props = $props();
+	let { model, loading }: Props = $props();
 
 	let canvasEl = $state<HTMLCanvasElement>();
 	let files = $state<FileList>();
@@ -23,15 +24,20 @@
 	]);
 
 	async function predict() {
-		if (canvasEl && model && file) {
-			const results = await model.predict(file);
+		try {
+			loading = true;
+			if (canvasEl && model && file) {
+				const results = await model.predict(file);
 
-			if (results) {
-				disease = results.boxes[0].name;
-				await annotate(canvasEl, file, results);
-			} else {
-				disease = '';
+				if (results) {
+					disease = results.boxes[0]?.name;
+					await annotate(canvasEl, file, results);
+				} else {
+					disease = '';
+				}
 			}
+		} finally {
+			loading = false;
 		}
 	}
 
@@ -45,13 +51,17 @@
 </script>
 
 <div class="space-y-2">
-	<div class="p-4">
+	<div class="flex items-center gap-2 p-4">
 		<input
 			bind:files={() => files, updateFile}
 			class="file-input"
 			type="file"
 			accept="image/*"
+			disabled={loading}
 		/>
+		{#if loading}
+			<span class="loading inline-block loading-sm loading-spinner"></span>
+		{/if}
 	</div>
 
 	<canvas
@@ -59,7 +69,7 @@
 		class={['pointer-events-none w-full max-w-160', { hidden: !file }]}
 	></canvas>
 
-	<div class="flex flex-wrap gap-2">
+	<div class="flex flex-wrap gap-2 px-2">
 		{#each categories as c (c.name)}
 			<div
 				class={[

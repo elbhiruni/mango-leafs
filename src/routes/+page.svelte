@@ -12,9 +12,15 @@
 	let tab = $state<'image' | 'video'>('image');
 
 	let model = $state<YOLO | null>(null);
+	let loading = $state(false);
 
 	onMount(async () => {
-		model = await loadModel('/models/yolo26s.onnx');
+		try {
+			loading = true;
+			model = await loadModel('/models/yolo26s.onnx');
+		} finally {
+			loading = false;
+		}
 	});
 
 	onDestroy(() => {
@@ -40,10 +46,11 @@
 						name="tabs"
 						{value}
 						aria-label={label}
+						disabled={loading}
 					/>
-					<div class="tab-content bg-base-100">
+					<div class="tab-content bg-base-100 py-4">
 						{#if value === 'image'}
-							<ImageDetection {model} />
+							<ImageDetection {model} {loading} />
 						{:else if value === 'video'}
 							<VideoDetection {model} />
 						{/if}
