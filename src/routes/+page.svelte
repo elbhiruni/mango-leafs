@@ -12,15 +12,20 @@
 	let tab = $state<'image' | 'video'>('image');
 
 	let model = $state<YOLO | null>(null);
-	let loading = $state(false);
+	let status = $state('init');
 
-	onMount(async () => {
+	async function loadModelFile() {
 		try {
-			loading = true;
+			status = 'loading';
 			model = await loadModel('/models/yolo26s.onnx');
-		} finally {
-			loading = false;
+			status = 'success';
+		} catch {
+			status = 'error';
 		}
+	}
+
+	onMount(() => {
+		loadModelFile();
 	});
 
 	onDestroy(() => {
@@ -46,11 +51,41 @@
 						name="tabs"
 						{value}
 						aria-label={label}
-						disabled={loading}
+						disabled={status === 'loading'}
 					/>
 					<div class="tab-content bg-base-100 py-4">
+						{#if status === 'error'}
+							<div
+								role="alert"
+								class="mb-2 alert alert-vertical alert-soft alert-error sm:alert-horizontal"
+							>
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									class="h-6 w-6 shrink-0 stroke-current"
+									fill="none"
+									viewBox="0 0 24 24"
+								>
+									<path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										stroke-width="2"
+										d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"
+									/>
+								</svg>
+								<span> Load model error, silahkan load model ulang </span>
+								<div>
+									<button
+										class="btn btn-primary btn-sm"
+										onclick={loadModelFile}
+									>
+										Load Model
+									</button>
+								</div>
+							</div>
+						{/if}
+
 						{#if value === 'image'}
-							<ImageDetection {model} {loading} />
+							<ImageDetection {model} loading={status === 'loading'} />
 						{:else if value === 'video'}
 							<VideoDetection {model} />
 						{/if}

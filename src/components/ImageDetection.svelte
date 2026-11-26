@@ -11,7 +11,7 @@
 	let canvasEl = $state<HTMLCanvasElement>();
 	let files = $state<FileList>();
 	let file = $derived(files?.item(0));
-	let disease = $state('');
+	let diseaseNames = $state<string[]>([]);
 	let categories = $derived([
 		{ name: 'Anthracnose', color: 'badge-primary' },
 		{ name: 'Bacterial Canker', color: 'badge-warning' },
@@ -23,21 +23,27 @@
 		{ name: 'Sooty Mould', color: 'badge-info' }
 	]);
 
+	let status = $state('init');
+	let isLoading = $derived(loading || status === 'loading');
+
 	async function predict() {
 		try {
-			loading = true;
+			status = 'loading';
+
 			if (canvasEl && model && file) {
 				const results = await model.predict(file);
 
 				if (results) {
-					disease = results.boxes[0]?.name;
+					diseaseNames = results.boxes.map((box) => box.name);
 					await annotate(canvasEl, file, results);
 				} else {
-					disease = '';
+					diseaseNames = [];
 				}
 			}
-		} finally {
-			loading = false;
+
+			status = 'success';
+		} catch {
+			status = 'error';
 		}
 	}
 
@@ -57,16 +63,16 @@
 			class="file-input"
 			type="file"
 			accept="image/*"
-			disabled={loading}
+			disabled={isLoading}
 		/>
-		{#if loading}
+		{#if isLoading}
 			<span class="loading inline-block loading-sm loading-spinner"></span>
 		{/if}
 	</div>
 
 	<canvas
 		bind:this={canvasEl}
-		class={['pointer-events-none w-full max-w-160', { hidden: !file }]}
+		class={['pointer-events-none mb-2 w-full max-w-160', { hidden: !file }]}
 	></canvas>
 
 	<div class="flex flex-wrap gap-2 px-2">
@@ -76,7 +82,7 @@
 					'badge',
 					c.color,
 					{
-						'badge-outline': disease !== c.name
+						'badge-outline': !diseaseNames.includes(c.name)
 					}
 				]}
 			>
