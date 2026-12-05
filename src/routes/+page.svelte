@@ -6,7 +6,8 @@
 	import { loadModel } from '#lib/utils/yoloVision.ts';
 
 	let tabs = $state([
-		{ value: 'image', label: 'Image', show: true },
+		{ value: 'image', label: 'Image Prediction', show: true },
+		{ value: 'gallery', label: 'Gallery', show: false },
 		{ value: 'video', label: 'Video', show: false }
 	]);
 	let tab = $state<'image' | 'video'>('image');
@@ -36,9 +37,9 @@
 </script>
 
 <div class="flex flex-col items-center">
-	<div class="h-auto min-h-screen w-full max-w-160">
+	<div class="h-auto min-h-screen w-full max-w-4xl xl:max-w-6xl">
 		<div class="prose p-2">
-			<h1>Mango Leaf Disease</h1>
+			<h1 class="text-2xl">Mango Leaf Disease</h1>
 		</div>
 
 		<div class="tabs tabs-border w-full">
