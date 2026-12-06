@@ -34,10 +34,15 @@
 				});
 
 				if (results.boxes.length > 0) {
+					const filteredBoxes = results.boxes.filter((box) => {
+						return DISEASE.find((val) => val.name === box.name && val.show);
+					});
+
+					results.boxes = filteredBoxes;
+
 					disease =
-						DISEASE.find(
-							(value) => value.name === results.boxes[0].name && value.show
-						) || null;
+						DISEASE.find((value) => value.name === results.boxes[0].name) ||
+						null;
 
 					if (disease) {
 						await annotate(canvasEl, file, results);
