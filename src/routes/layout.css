@@ -1,3 +1,8 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 @plugin 'daisyui';
+
+@utility bg-disease {
+	background-image: var(--bg-image);
+	@apply bg-cover bg-center;
+}

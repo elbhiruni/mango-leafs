@@ -2,12 +2,12 @@
 	import { type YOLO } from '@ultralytics/yolo';
 	import { onDestroy, onMount } from 'svelte';
 	import ImageDetection from '../components/ImageDetection.svelte';
-	import VideoDetection from '../components/VideoDetection.svelte';
+	import MangoLeafGallery from '../components/MangoLeafGallery.svelte';
 	import { loadModel } from '#lib/utils/yoloVision.ts';
 
 	let tabs = $state([
 		{ value: 'image', label: 'Image Prediction', show: true },
-		{ value: 'gallery', label: 'Gallery', show: false },
+		{ value: 'gallery', label: 'Gallery', show: true },
 		{ value: 'video', label: 'Video', show: false }
 	]);
 	let tab = $state<'image' | 'video'>('image');
@@ -36,7 +36,7 @@
 	});
 </script>
 
-<div class="flex flex-col items-center">
+<main class="flex flex-col items-center">
 	<div class="h-auto min-h-screen w-full max-w-4xl xl:max-w-6xl">
 		<div class="prose p-2">
 			<h1 class="text-2xl">Mango Leaf Disease</h1>
@@ -87,12 +87,12 @@
 
 						{#if value === 'image'}
 							<ImageDetection {model} loading={status === 'loading'} />
-						{:else if value === 'video'}
-							<VideoDetection {model} />
+						{:else if value === 'gallery'}
+							<MangoLeafGallery />
 						{/if}
 					</div>
 				{/if}
 			{/each}
 		</div>
 	</div>
-</div>
+</main>
