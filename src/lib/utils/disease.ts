@@ -73,7 +73,7 @@ const DISEASE: Disease[] = [
 				url: 'https://doi.org/10.3389/fmicb.2023.1168203'
 			}
 		],
-		imagePath: 'images/anthracnose/anthracnose-#.jpg',
+		imagePath: '/images/anthracnose/anthracnose-#.jpg',
 		show: true
 	},
 	{
@@ -127,7 +127,7 @@ const DISEASE: Disease[] = [
 				url: 'https://doi.org/10.1111/efp.12860'
 			}
 		],
-		imagePath: 'images/bacterial-canker/bacterial-canker-#.jpg',
+		imagePath: '/images/bacterial-canker/bacterial-canker-#.jpg',
 		show: true
 	},
 	{
@@ -180,7 +180,7 @@ const DISEASE: Disease[] = [
 				url: 'https://doi.org/10.1016/j.aspen.2017.02.004'
 			}
 		],
-		imagePath: 'images/cutting-weevil/cutting-weevil-#.jpg',
+		imagePath: '/images/cutting-weevil/cutting-weevil-#.jpg',
 		show: false
 	},
 	{
@@ -234,7 +234,7 @@ const DISEASE: Disease[] = [
 				url: 'https://doi.org/10.1080/03235408.2025.2484838'
 			}
 		],
-		imagePath: 'images/die-back/die-back-#.jpg',
+		imagePath: '/images/die-back/die-back-#.jpg',
 		show: true
 	},
 	{
@@ -287,7 +287,7 @@ const DISEASE: Disease[] = [
 				url: 'https://doi.org/10.13057/biodiv/d231241'
 			}
 		],
-		imagePath: 'images/gall-midge/gall-midge-#.jpg',
+		imagePath: '/images/gall-midge/gall-midge-#.jpg',
 		show: true
 	},
 	{
@@ -316,7 +316,7 @@ const DISEASE: Disease[] = [
 			'Lakukan pemeriksaan ulang apabila mulai ditemukan perubahan warna, bercak, atau kerusakan daun.'
 		],
 		references: [],
-		imagePath: 'images/healthy/healthy-#.jpg',
+		imagePath: '/images/healthy/healthy-#.jpg',
 		show: true
 	},
 	{
@@ -369,7 +369,7 @@ const DISEASE: Disease[] = [
 				url: 'https://pmhe.in/index.php/pmhe/article/view/824'
 			}
 		],
-		imagePath: 'images/powdery-mildew/powdery-mildew-#.jpg',
+		imagePath: '/images/powdery-mildew/powdery-mildew-#.jpg',
 		show: true
 	},
 	{
@@ -423,7 +423,7 @@ const DISEASE: Disease[] = [
 				url: 'https://www.agriculture.gov.au/sites/default/files/sitecollectiondocuments/biosecurity/risk-analysis/policy-scientific-reviews/non-regulated-mango-fruit-indo-thai-viet.pdf'
 			}
 		],
-		imagePath: 'images/sooty-mould/sooty-mould-#.jpg',
+		imagePath: '/images/sooty-mould/sooty-mould-#.jpg',
 		show: true
 	}
 ];
